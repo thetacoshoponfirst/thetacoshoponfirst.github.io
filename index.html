@@ -254,7 +254,7 @@ h1,h2{text-wrap:balance}
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('video[data-autoplay]').forEach(function (v) {
     v.muted = true;
-    if (mq.matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if (mq.matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   });
 })();
