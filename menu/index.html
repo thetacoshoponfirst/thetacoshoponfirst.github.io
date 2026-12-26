@@ -38,6 +38,7 @@
   .intro h1{font-size:clamp(46px,6vw,84px)}
   .intro p{margin:14px 0 0;font-size:16px;line-height:1.6;font-weight:500;color:var(--muted);max-width:34em}
 
+  section.cat{scroll-margin-top:120px}
   section.cat .wrap{padding-top:48px;padding-bottom:40px}
   section.cat h2{font-size:clamp(30px,3.6vw,46px)}
   section.cat .en{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
@@ -60,6 +61,13 @@
   .drinks-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
   .drink-pics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
   .drink-pics img{border-radius:20px;aspect-ratio:3/4;object-fit:cover;width:100%}
+
+  .family{background:var(--ink);color:#fff;border-radius:28px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+  .family h2{font-size:clamp(30px,3.6vw,46px)}
+  #family-packs .en{color:#F7801F;font-size:15px}
+  .family p{margin:14px 0 0;font-size:16px;line-height:1.6;font-weight:500;color:#EDE8E2;max-width:32em}
+  .family .kicker{color:var(--orange)}
+  .family .actions{display:flex;gap:12px;flex-wrap:wrap}
 
   .note{margin:8px 0 0;padding:20px 22px;border-radius:18px;background:var(--soft);font-size:14px;line-height:1.6;font-weight:500}
   .note b{display:block;font-weight:800}
@@ -107,6 +115,22 @@
 
   <div class="js-menu"></div>
 
+  <section class="cat" id="family-packs">
+    <div class="wrap">
+      <div class="family">
+        <div>
+          <span class="kicker">To-go</span>
+          <h2 class="title">Family Packs</h2>
+          <div class="en">Contact us direct to order</div>
+          <p>Feeding the whole family or the office? Family packs are ordered directly with us. Call and tell us how many people, and we'll have everything ready for pickup.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-orange js-call" href="tel:+13463558226" target="_top">Call to order · 346-355-8226</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cat">
     <div class="wrap">
       <p class="note js-note"></p>
@@ -116,7 +140,7 @@
 
 <div class="callbar">
   <div class="wrap">
-    <span>Open 6 AM – 2 PM · 1007 First St E, Humble</span>
+    <span>Mon–Sat 6 AM – 2 PM · Sun 7 AM – 12 PM · 1007 First St E, Humble</span>
     <a class="btn btn-orange js-call" href="tel:+13463558226" target="_top">Call <span class="js-phone">346-355-8226</span></a>
   </div>
 </div>
@@ -165,6 +189,9 @@ fetch("menu.json", { cache: "no-store" })
       html += '</div></section>';
     });
     root.innerHTML = html;
+    tabs.insertAdjacentHTML("beforeend", '<a href="#family-packs">Family packs</a>');
+    // Links from the home page (menu/#breakfast, #drinks, #family-packs): jump after the menu has loaded
+    if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   })
   .catch(() => {
     document.querySelector(".js-menu").innerHTML =
