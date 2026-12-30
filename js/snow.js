@@ -11,6 +11,41 @@
   if (!hero) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  /* Santa hat on the "H" of the headline */
+  (function hat() {
+    var h1 = hero.querySelector('h1'); if (!h1) return;
+    var tn = h1.firstChild; if (!tn || tn.nodeType !== 3 || !tn.nodeValue) return;
+    var first = tn.nodeValue.charAt(0); tn.nodeValue = tn.nodeValue.slice(1);
+    var st = document.createElement('style');
+    st.textContent =
+      '.tts-h{position:relative;display:inline-block}' +
+      '.tts-hat{position:absolute;left:-0.2em;top:-0.86em;width:1.22em;height:auto;pointer-events:none;' +
+      'transform-origin:35% 90%;transform:rotate(-10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:ttsHatSway 2.8s ease-in-out infinite}' +
+      '.tts-hat .tip{transform-origin:50px 100px;animation:ttsHatTip 2.8s ease-in-out infinite}' +
+      '.tts-hat .pom{transform-box:fill-box;transform-origin:center;animation:ttsHatPom 2.8s ease-in-out infinite}' +
+      '@keyframes ttsHatSway{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(-6deg)}}' +
+      '@keyframes ttsHatTip{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}' +
+      '@keyframes ttsHatPom{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(3px) scale(1.06)}}' +
+      '@media (prefers-reduced-motion: reduce){.tts-hat,.tts-hat .tip,.tts-hat .pom{animation:none}}';
+    document.head.appendChild(st);
+    var span = document.createElement('span'); span.className = 'tts-h'; span.textContent = first;
+    span.insertAdjacentHTML('beforeend',
+      '<svg class="tts-hat" viewBox="0 0 140 128" aria-hidden="true" focusable="false">' +
+        '<defs><linearGradient id="ttsHatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EF4136"/><stop offset="1" stop-color="#B3161B"/></linearGradient></defs>' +
+        '<g class="tip">' +
+          '<path d="M14 100 C 18 56, 40 16, 76 8 C 102 3, 122 20, 126 54 C 127 64, 126 72, 124 78 C 118 56, 104 40, 90 44 C 80 50, 82 76, 86 100 Z" fill="url(#ttsHatRed)"/>' +
+          '<path d="M76 8 C 102 3, 122 20, 126 54 C 127 64, 126 72, 124 78 C 120 60, 112 46, 100 40 C 110 30, 98 12, 76 8 Z" fill="#7F1012" opacity=".35"/>' +
+          '<path d="M30 70 C 34 50, 46 32, 62 22" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+          '<circle class="pom" cx="124" cy="86" r="13" fill="#FFFFFF"/>' +
+          '<circle cx="120" cy="82" r="5" fill="#FFFFFF" opacity=".9"/>' +
+        '</g>' +
+        '<rect x="2" y="94" width="96" height="28" rx="14" fill="#FFFFFF"/>' +
+        '<rect x="2" y="109" width="96" height="13" rx="6.5" fill="#DDE4EC"/>' +
+      '</svg>');
+    h1.insertBefore(span, h1.firstChild);
+  })();
+
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1';
